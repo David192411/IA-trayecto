@@ -1,0 +1,90 @@
+<article class="pasaporte">
+    <p class="sello">🛂 Pasaporte del primer asistente</p>
+
+    <!-- Paso 0: el nombre de tu asistente en un <h1> -->
+    <h1>GuíaCoder: Asistente de Estudio</h1>
+
+    <!-- Paso 1 · Usuario y problema -->
+    <p id="problema">Ayudaré a los estudiantes de programación a encontrar respuestas claras dentro de sus guías de clase.</p>
+
+    <!-- Paso 2 · Alcance -->
+    <ul id="alcance">
+        <li class="si">¿Cuáles son los temas que veremos en la Semana 2?</li>
+        <li class="no">¿Puedes darme permiso para faltar a la sesión de hoy o calificar mi tarea?</li>
+    </ul>
+
+    <!-- Paso 3 · Datos -->
+    <ul id="datos">
+        <li class="necesario">La pregunta del estudiante y el documento oficial de la guía de clase.</li>
+        <li class="privado">Número de documento de identidad, contraseña o dirección de residencia.</li>
+    </ul>
+
+    <!-- Paso 4 · Regla, modelo y humano -->
+    <ol id="rmh">
+        <li>R: Verificar que la pregunta no esté vacía y que exista material cargado para responder.</li>
+        <li>M: Analizar la guía del curso y redactar una explicación breve basada solo en ese texto.</li>
+        <li>H: El estudiante o el TL revisa que la respuesta sea correcta antes de tomar decisiones académicas.</li>
+    </ol>
+
+    <!-- Paso 5 · Límite -->
+    <p id="limite">No tengo ese dato en el material oficial del curso; si se trata de notas, fechas límite o permisos, consúltalo directamente con tu TL o coach.</p>
+</article>
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <title>Flujo de un LLM</title>
+</head>
+
+<body>
+    <main class="container py-4">
+        <h1 class="h3 mb-3">¿Cómo responde un LLM?</h1>
+
+        <!-- 1. Una fila (.row) con al menos 5 columnas (col-12 col-md-...), cada una con una .card -->
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-3">
+                    <h2 class="h6">1. Entrada (Prompt)</h2>
+                    <p class="mb-0">El usuario escribe una instrucción o pregunta en texto.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-3">
+                    <h2 class="h6">2. Tokenización</h2>
+                    <p class="mb-0">El sistema divide el texto en fragmentos pequeños llamados tokens.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-3">
+                    <h2 class="h6">3. Contexto y Atención</h2>
+                    <p class="mb-0">El modelo analiza la relación entre todos los tokens de la conversación.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="card h-100 p-3">
+                    <h2 class="h6">4. Predicción</h2>
+                    <p class="mb-0">Calcula cuál es el siguiente token más probable según su entrenamiento.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="card h-100 p-3">
+                    <h2 class="h6">5. Salida</h2>
+                    <p class="mb-0">Convierte los tokens generados de vuelta a texto legible para el usuario.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Un título y una lista <ul id="limites"> con al menos 3 límites -->
+        <h2 class="h4 mb-2">Límites de un modelo de lenguaje</h2>
+        <ul id="limites">
+            <li>Puede inventar datos con seguridad (alucinaciones) si no tiene contexto suficiente.</li>
+            <li>No conoce información privada o posterior a su fecha de entrenamiento si no se le entrega.</li>
+            <li>No reemplaza el criterio humano ni la verificación de fuentes oficiales.</li>
+        </ul>
+    </main>
+</body>
+
+</html>
