@@ -1,90 +1,354 @@
-<article class="pasaporte">
-    <p class="sello">🛂 Pasaporte del primer asistente</p>
-
-    <!-- Paso 0: el nombre de tu asistente en un <h1> -->
-    <h1>GuíaCoder: Asistente de Estudio</h1>
-
-    <!-- Paso 1 · Usuario y problema -->
-    <p id="problema">Ayudaré a los estudiantes de programación a encontrar respuestas claras dentro de sus guías de clase.</p>
-
-    <!-- Paso 2 · Alcance -->
-    <ul id="alcance">
-        <li class="si">¿Cuáles son los temas que veremos en la Semana 2?</li>
-        <li class="no">¿Puedes darme permiso para faltar a la sesión de hoy o calificar mi tarea?</li>
-    </ul>
-
-    <!-- Paso 3 · Datos -->
-    <ul id="datos">
-        <li class="necesario">La pregunta del estudiante y el documento oficial de la guía de clase.</li>
-        <li class="privado">Número de documento de identidad, contraseña o dirección de residencia.</li>
-    </ul>
-
-    <!-- Paso 4 · Regla, modelo y humano -->
-    <ol id="rmh">
-        <li>R: Verificar que la pregunta no esté vacía y que exista material cargado para responder.</li>
-        <li>M: Analizar la guía del curso y redactar una explicación breve basada solo en ese texto.</li>
-        <li>H: El estudiante o el TL revisa que la respuesta sea correcta antes de tomar decisiones académicas.</li>
-    </ol>
-
-    <!-- Paso 5 · Límite -->
-    <p id="limite">No tengo ese dato en el material oficial del curso; si se trata de notas, fechas límite o permisos, consúltalo directamente con tu TL o coach.</p>
-</article>
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-    <title>Flujo de un LLM</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maqueta del Asistente - Trayecto 2</title>
+    <style>
+         :root {
+            --primary: #4f46e5;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --warning-bg: #fef3c7;
+            --warning-text: #92400e;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .app-container {
+            max-width: 720px;
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        /* Encabezado y Aviso de Límites */
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+        }
+        
+        header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.3rem;
+        }
+        
+        header p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .aviso-limites {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+            padding: 12px 20px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #fde68a;
+        }
+        /* Navegación de Estados (Maqueta navegable) */
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 16px 20px;
+            background: #f1f5f9;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        /* Área de Chat / Estados */
+        
+        .chat-area {
+            padding: 24px 20px;
+            min-height: 280px;
+        }
+        
+        .estado {
+            display: none;
+        }
+        
+        .estado.active {
+            display: block;
+        }
+        
+        .msg {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            max-width: 85%;
+            line-height: 1.45;
+            font-size: 0.95rem;
+        }
+        
+        .msg-user {
+            background: #e0e7ff;
+            color: #1e1b4b;
+            margin-left: auto;
+        }
+        
+        .msg-bot {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+        }
+        
+        .msg-error {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid #fecaca;
+        }
+        
+        .fuente {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+        /* Estado Vacío y Cargando */
+        
+        .empty-box {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 20px;
+        }
+        
+        .sugerencias {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        
+        .chip {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .loader {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid #cbd5e1;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Barra de entrada y Salida a humano */
+        
+        .input-bar {
+            display: flex;
+            gap: 8px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: #fff;
+        }
+        
+        .input-bar input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        
+        .input-bar button {
+            padding: 10px 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .human-handoff {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+        }
+        
+        .btn-human {
+            background: #0f172a;
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        /* Registro de mejoras (Prueba cruzada con otro equipo) */
+        
+        .changelog {
+            padding: 16px 20px;
+            background: #f0fdf4;
+            border-top: 1px solid #bbf7d0;
+            font-size: 0.88rem;
+            color: #166534;
+        }
+        
+        .changelog h3 {
+            margin: 0 0 6px 0;
+            font-size: 0.95rem;
+        }
+        
+        .changelog ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+    </style>
 </head>
 
 <body>
-    <main class="container py-4">
-        <h1 class="h3 mb-3">¿Cómo responde un LLM?</h1>
 
-        <!-- 1. Una fila (.row) con al menos 5 columnas (col-12 col-md-...), cada una con una .card -->
-        <div class="row g-3 mb-4">
-            <div class="col-12 col-md-4">
-                <div class="card h-100 p-3">
-                    <h2 class="h6">1. Entrada (Prompt)</h2>
-                    <p class="mb-0">El usuario escribe una instrucción o pregunta en texto.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-4">
-                <div class="card h-100 p-3">
-                    <h2 class="h6">2. Tokenización</h2>
-                    <p class="mb-0">El sistema divide el texto en fragmentos pequeños llamados tokens.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-4">
-                <div class="card h-100 p-3">
-                    <h2 class="h6">3. Contexto y Atención</h2>
-                    <p class="mb-0">El modelo analiza la relación entre todos los tokens de la conversación.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-6">
-                <div class="card h-100 p-3">
-                    <h2 class="h6">4. Predicción</h2>
-                    <p class="mb-0">Calcula cuál es el siguiente token más probable según su entrenamiento.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-6">
-                <div class="card h-100 p-3">
-                    <h2 class="h6">5. Salida</h2>
-                    <p class="mb-0">Convierte los tokens generados de vuelta a texto legible para el usuario.</p>
-                </div>
-            </div>
+    <div class="app-container">
+        <header>
+            <h1>GuíaCoder · Asistente del Módulo</h1>
+            <p>Resuelve dudas sobre las guías y entregas del Trayecto 2</p>
+        </header>
+
+        <!-- Requisito 3: El aviso de límites, en un lugar donde se lea -->
+        <div class="aviso-limites">
+            <strong>⚠️ Límite del asistente:</strong> Solo respondo con base en las guías oficiales del curso. No asigno notas, no doy permisos de asistencia ni invento fechas que no estén publicadas.
         </div>
 
-        <!-- 2. Un título y una lista <ul id="limites"> con al menos 3 límites -->
-        <h2 class="h4 mb-2">Límites de un modelo de lenguaje</h2>
-        <ul id="limites">
-            <li>Puede inventar datos con seguridad (alucinaciones) si no tiene contexto suficiente.</li>
-            <li>No conoce información privada o posterior a su fecha de entrenamiento si no se le entrega.</li>
-            <li>No reemplaza el criterio humano ni la verificación de fuentes oficiales.</li>
-        </ul>
-    </main>
+        <!-- Navegación para probar todos los estados de la maqueta -->
+        <nav class="tabs" aria-label="Estados de interacción">
+            <button class="tab-btn active" onclick="mostrarEstado('vacio', this)">1. Estado Vacío</button>
+            <button class="tab-btn" onclick="mostrarEstado('cargando', this)">2. Cargando</button>
+            <button class="tab-btn" onclick="mostrarEstado('respuesta', this)">3. Respuesta con Fuente</button>
+            <button class="tab-btn" onclick="mostrarEstado('error', this)">4. Error Honesto</button>
+        </nav>
+
+        <!-- Requisito 1 y 2: Conversación de ejemplo y los 4 estados -->
+        <main class="chat-area">
+
+            <!-- Estado 1: Vacío -->
+            <section id="vacio" class="estado active">
+                <div class="empty-box">
+                    <p><strong>¿En qué puedo ayudarte hoy?</strong><br>Escribe una pregunta sobre el módulo o prueba con un ejemplo:</p>
+                    <div class="sugerencias">
+                        <span class="chip">«¿Qué debo entregar en la Semana 1?»</span>
+                        <span class="chip">«¿En qué formato subo la maqueta?»</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estado 2: Cargando -->
+            <section id="cargando" class="estado">
+                <div class="msg msg-user">¿Qué debo entregar en la Semana 1 del Trayecto 2?</div>
+                <div class="msg msg-bot">
+                    <span class="loader"></span> Consultando la guía oficial de la Semana 1...
+                </div>
+            </section>
+
+            <!-- Estado 3: Respuesta con fuente -->
+            <section id="respuesta" class="estado">
+                <div class="msg msg-user">¿Qué debo entregar en la Semana 1 del Trayecto 2?</div>
+                <div class="msg msg-bot">
+                    Debes entregar una <strong>maqueta navegable y el flujo de interacción</strong> de tu asistente en HTML y CSS, mostrando los estados vacío, cargando, respuesta y error, el aviso de límites y una salida para hablar con una persona.
+                    <br>
+                    <span class="fuente">📄 Fuente: Guía del Módulo IA · Trayecto 2, Semana 1</span>
+                </div>
+            </section>
+
+            <!-- Estado 4: Error honesto (fuera de alcance / sin dato) -->
+            <section id="error" class="estado">
+                <div class="msg msg-user">¿Me puedes dar permiso para entregar el trabajo el lunes o decirme mi nota?</div>
+                <div class="msg msg-error">
+                    <strong>No tengo acceso a esa información ni autorización para gestionarla.</strong><br> Como asistente solo consulto el material académico. Para permisos de entrega o revisión de notas, usa el botón inferior para contactar directamente
+                    a tu TL o coach.
+                </div>
+            </section>
+
+        </main>
+
+        <div class="input-bar">
+            <input type="text" placeholder="Escribe tu consulta sobre el curso..." disabled>
+            <button type="button" onclick="mostrarEstado('respuesta', document.querySelectorAll('.tab-btn')[2])">Simular envío</button>
+        </div>
+
+        <!-- Requisito 4: La salida para hablar con una persona -->
+        <div class="human-handoff">
+            <span>¿El asistente no resolvió tu duda o necesitas un permiso?</span>
+            <a href="#contacto-tl" class="btn-human" onclick="alert('Redirigiendo al canal directo con tu TL / Coach...')">👤 Hablar con una persona (TL)</a>
+        </div>
+
+        <!-- Requisito 5: Lo que corregiste después de probarla con otro equipo -->
+        <section class="changelog">
+            <h3>🔧 Mejoras realizadas tras la prueba cruzada con otro equipo:</h3>
+            <ul>
+                <li><strong>Visibilidad de límites:</strong> Movimos el aviso de límites a la parte superior en color amarillo porque antes estaba oculto al final de la página.</li>
+                <li><strong>Botón de escalamiento humano:</strong> Añadimos la salida directa «Hablar con una persona (TL)» dentro del mensaje de error honesto para evitar que el usuario quede bloqueado.</li>
+                <li><strong>Citación de fuentes:</strong> Agregamos la etiqueta con el documento exacto en cada respuesta para que el usuario pueda verificar el dato.</li>
+            </ul>
+        </section>
+    </div>
+
+    <script>
+        function mostrarEstado(id, boton) {
+            document.querySelectorAll('.estado').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if (boton) boton.classList.add('active');
+        }
+    </script>
+
 </body>
 
 </html>
