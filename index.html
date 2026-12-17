@@ -1,0 +1,394 @@
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maqueta del Asistente - Trayecto 2</title>
+    <style>
+         :root {
+            --primary: #529af2;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0a0d13;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --warning-bg: #fef3c7;
+            --warning-text: #2bc740;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .app-container {
+            max-width: 720px;
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+        }
+        
+        header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.3rem;
+        }
+        
+        header p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .aviso-limites {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+            padding: 12px 20px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #fde68a;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 16px 20px;
+            background: #f1f5f9;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .chat-area {
+            padding: 24px 20px;
+            min-height: 260px;
+        }
+        
+        .estado {
+            display: none;
+        }
+        
+        .estado.active {
+            display: block;
+        }
+        
+        .msg {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            max-width: 85%;
+            line-height: 1.45;
+            font-size: 0.95rem;
+        }
+        
+        .msg-user {
+            background: #e0e7ff;
+            color: #1e1b4b;
+            margin-left: auto;
+        }
+        
+        .msg-bot {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+        }
+        
+        .msg-error {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid #fecaca;
+        }
+        
+        .fuente {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+        
+        .empty-box {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 20px;
+        }
+        
+        .sugerencias {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        
+        .chip {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .loader {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid #cbd5e1;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .input-bar {
+            display: flex;
+            gap: 8px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: #fff;
+        }
+        
+        .input-bar input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        
+        .input-bar button {
+            padding: 10px 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .human-handoff {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .btn-human {
+            background: #0f172a;
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        /* Sección de Uso Responsable */
+        
+        .responsable-section {
+            padding: 20px;
+            background: #eff6ff;
+            border-top: 1px solid #bfdbfe;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+        }
+        
+        .responsable-section h3 {
+            margin: 0 0 12px 0;
+            font-size: 1rem;
+        }
+        
+        .decision-card {
+            background: white;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .decision-card:last-child {
+            margin-bottom: 0;
+        }
+        
+        .decision-card strong {
+            color: #1e40af;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .decision-card p {
+            margin: 0;
+            font-size: 0.86rem;
+            line-height: 1.4;
+        }
+        
+        .changelog {
+            padding: 16px 20px;
+            background: #f0fdf4;
+            border-top: 1px solid #bbf7d0;
+            font-size: 0.88rem;
+            color: #166534;
+        }
+        
+        .changelog h3 {
+            margin: 0 0 6px 0;
+            font-size: 0.95rem;
+        }
+        
+        .changelog ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>GuíaCoder · Asistente del Módulo</h1>
+            <p>Resuelve dudas sobre las guías y entregas del Trayecto 2</p>
+        </header>
+
+        <div class="aviso-limites">
+            <strong>⚠️ Límite del asistente:</strong> Solo respondo con base en las guías oficiales del curso. No asigno notas, no doy permisos de asistencia ni invento fechas que no estén publicadas.
+        </div>
+
+        <nav class="tabs" aria-label="Estados de interacción">
+            <button class="tab-btn active" onclick="mostrarEstado('vacio', this)">1. Estado Vacío</button>
+            <button class="tab-btn" onclick="mostrarEstado('cargando', this)">2. Cargando</button>
+            <button class="tab-btn" onclick="mostrarEstado('respuesta', this)">3. Respuesta con Fuente</button>
+            <button class="tab-btn" onclick="mostrarEstado('error', this)">4. Error Honesto</button>
+        </nav>
+
+        <main class="chat-area">
+            <section id="vacio" class="estado active">
+                <div class="empty-box">
+                    <p><strong>¿En qué puedo ayudarte hoy?</strong><br>Escribe una pregunta sobre el módulo o prueba con un ejemplo:</p>
+                    <div class="sugerencias">
+                        <span class="chip">«¿Qué debo entregar en la Semana 1?»</span>
+                        <span class="chip">«¿En qué formato subo la maqueta?»</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cargando" class="estado">
+                <div class="msg msg-user">¿Qué debo entregar en la Semana 1 del Trayecto 2?</div>
+                <div class="msg msg-bot">
+                    <span class="loader"></span> Consultando la guía oficial de la Semana 1...
+                </div>
+            </section>
+
+            <section id="respuesta" class="estado">
+                <div class="msg msg-user">¿Qué debo entregar en la Semana 1 del Trayecto 2?</div>
+                <div class="msg msg-bot">
+                    Debes entregar una <strong>maqueta navegable y el flujo de interacción</strong> de tu asistente en HTML y CSS, mostrando los estados vacío, cargando, respuesta y error, el aviso de límites y una salida para hablar con una persona.
+                    <br>
+                    <span class="fuente">📄 Fuente: Guía del Módulo IA · Trayecto 2, Semana 1</span>
+                </div>
+            </section>
+
+            <section id="error" class="estado">
+                <div class="msg msg-user">¿Me puedes dar permiso para entregar el trabajo el lunes o decirme mi nota?</div>
+                <div class="msg msg-error">
+                    <strong>No tengo acceso a esa información ni autorización para gestionarla.</strong><br> Como asistente solo consulto el material académico. Para permisos de entrega o revisión de notas, usa el botón inferior para contactar directamente
+                    a tu TL o coach.
+                </div>
+            </section>
+        </main>
+
+        <div class="input-bar">
+            <input type="text" placeholder="Escribe tu consulta sobre el curso..." disabled>
+            <button type="button" onclick="mostrarEstado('respuesta', document.querySelectorAll('.tab-btn')[2])">Simular envío</button>
+        </div>
+
+        <div class="human-handoff">
+            <span>¿El asistente no resolvió tu duda o necesitas un permiso?</span>
+            <a href="#contacto-tl" class="btn-human" onclick="alert('Redirigiendo al canal directo con tu TL / Coach...')">👤 Hablar con una persona (TL)</a>
+        </div>
+
+        <!-- Nueva sección: Tres situaciones, tres decisiones -->
+        <section class="responsable-section">
+            <h3>⚖️ Decisiones de uso responsable del asistente</h3>
+            <div class="decision-card">
+                <strong>1. Dato privado (cédula, correo o contraseñas)</strong>
+                <p>No se almacena ni se procesa. El asistente advierte al usuario por seguridad y lo remite al TL o coach si requiere validar su cuenta.</p>
+            </div>
+            <div class="decision-card">
+                <strong>2. Respuesta sesgada o estereotipos</strong>
+                <p>El asistente neutraliza el sesgo, evita generalizaciones sobre quién puede programar y responde de forma objetiva e inclusiva basándose en el curso.</p>
+            </div>
+            <div class="decision-card">
+                <strong>3. Recomendación de alto impacto (retiros, notas o permisos)</strong>
+                <p>Se abstiene de decidir por el estudiante y escala inmediatamente el caso a una persona (TL o coach) para acompañamiento humano.</p>
+            </div>
+        </section>
+
+        <section class="changelog">
+            <h3>🔧 Mejoras realizadas tras la prueba cruzada con otro equipo:</h3>
+            <ul>
+                <li><strong>Visibilidad de límites:</strong> Movimos el aviso de límites a la parte superior en color amarillo porque antes estaba oculto al final de la página.</li>
+                <li><strong>Botón de escalamiento humano:</strong> Añadimos la salida directa «Hablar con una persona (TL)» dentro del mensaje de error honesto para evitar que el usuario quede bloqueado.</li>
+                <li><strong>Citación de fuentes:</strong> Agregamos la etiqueta con el documento exacto en cada respuesta para que el usuario pueda verificar el dato.</li>
+            </ul>
+        </section>
+    </div>
+
+    <script>
+        function mostrarEstado(id, boton) {
+            document.querySelectorAll('.estado').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if (boton) boton.classList.add('active');
+        }
+    </script>
+
+</body>
+
+</html>
